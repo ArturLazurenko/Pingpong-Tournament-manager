@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#17171d"
+        android:pathData="M54,18a36,36 0 1,0 0,72a36,36 0 1,0 0,-72z" />
+    <!-- Raqueta -->
+    <path
+        android:fillColor="#1fd1a5"
+        android:pathData="M48,29c11.6,0 21,9.4 21,21c0,11.6 -9.4,21 -21,21c-11.6,0 -21,-9.4 -21,-21C27,38.4 36.4,29 48,29z" />
+    <path
+        android:fillColor="#f5b042"
+        android:pathData="M56,64l7,-7l14,14c1.5,1.5 1.5,4 0,5.5l-1.5,1.5c-1.5,1.5 -4,1.5 -5.5,0L56,64z" />
+    <!-- Pelota -->
+    <path
+        android:fillColor="#f2f3f7"
+        android:pathData="M73,34m-7.5,0a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0" />
+</vector>
