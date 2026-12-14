@@ -380,6 +380,10 @@
     };
 
     appEl.querySelector("#btn-imp-t").onclick = () => {
+      if (hasBridge() && typeof window.AndroidBridge.pickTournamentFile === "function") {
+        window.AndroidBridge.pickTournamentFile();
+        return;
+      }
       importTournamentInput.value = "";
       importTournamentInput.click();
     };
@@ -423,16 +427,45 @@
     });
   }
 
+  function importTournamentText(text) {
+    try {
+      const clean = String(text || "").replace(/^\uFEFF/, "").trim();
+      const data = JSON.parse(clean);
+      const t = L.Tournament.fromDict(data, true);
+      t.save();
+      while (state.modalStack.length > 0) {
+        state.modalStack[state.modalStack.length - 1].close();
+      }
+      toast(`Torneo «${t.name}» importado.`);
+      openTournament(t);
+    } catch (err) {
+      showAlert("Archivo no válido", "No se pudo importar el torneo.\n" + err.message);
+    }
+  }
+
+  window.onAndroidPendingImport = function () {
+    if (!hasBridge()) return;
+    if (typeof window.AndroidBridge.consumePendingImportError === "function") {
+      const err = window.AndroidBridge.consumePendingImportError();
+      if (err) {
+        showAlert("No se pudo importar", err);
+        return;
+      }
+    }
+    if (typeof window.AndroidBridge.consumePendingImport === "function") {
+      const text = window.AndroidBridge.consumePendingImport();
+      if (text !== null && text !== undefined && text !== "") {
+        importTournamentText(text);
+      }
+    }
+  };
+
   importTournamentInput.onchange = async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     try {
       const text = await file.text();
-      const data = JSON.parse(text);
-      const t = L.Tournament.fromDict(data, true);
-      t.save();
-      toast(`Torneo «${t.name}» importado.`);
-      openTournament(t);
+      importTournamentText(text);
     } catch (err) {
       showAlert("Archivo no válido", "No se pudo importar el torneo.\n" + err.message);
     }
@@ -454,11 +487,11 @@
       `,
       onMount(el, closeFn) {
         el.querySelector("[data-save]").onclick = () => {
-          downloadOrSaveText(fname, json, "application/json");
+          downloadOrSaveText(fname, json, "application/octet-stream");
           closeFn();
         };
         el.querySelector("[data-share]").onclick = () => {
-          shareFile(fname, json, "application/json", false);
+          shareFile(fname, json, "application/octet-stream", false);
           closeFn();
         };
       }
@@ -1753,4 +1786,5 @@
 
   // Arrancar
   render();
+  window.onAndroidPendingImport();
 })();

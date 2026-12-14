@@ -17,10 +17,35 @@
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
             android:exported="true"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.pingpong" />
+                <data android:pathPattern=".*\\..*\\.pingpong" />
+                <data android:pathPattern=".*\\..*\\..*\\.pingpong" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.pingpong" />
+                <data android:pathPattern=".*\\.PINGPONG" />
+                <data android:pathPattern=".*\\..*\\.PINGPONG" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/pingpong" />
+                <data android:mimeType="application/x-pingpong" />
             </intent-filter>
         </activity>
 
